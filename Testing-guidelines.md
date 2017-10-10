@@ -15,9 +15,9 @@ Checklist
 ----------
 
 Best tests:
-1. run in a continious integration system like Travis CI
-2. cover large part of code under test, checked by codecov or similar system
-3. cover all public methods/functions
+1. run quick and often
+2. use a continious integration system like Travis CI and coveraqge metrics like codecov 
+3. cover at least all public methods/functions
 4. have long names that expose test meaning (unless for very simple tests)
 5. each test tests one little thing
 6. are as simple and readable as they can get 
@@ -25,22 +25,27 @@ Best tests:
 8. make good use of parametrisation, fixtures, dependency injection, mocks and monkey-patching
 9. concentrate around practical, not fantasy situations  
 10. include just a few integration, end-to-end tests
-11. first aimed to control program structure before attempting to validate program results  
+11. first aimed to control program structure before attempting to prove code is correct in all other aspects
 12. *something else?*
 
 Learning
 --------
+Basic testing in python :
+- <http://docs.python-guide.org/en/latest/writing/tests/>
 
 Takeaways from <https://pylonsproject.org/community-unit-testing-guidelines.html>:
 - tests should be as simple as possible
 - tests should be isolated
 - each test method should test Just One Thing
 
-TODO: add more here
+TODO: 
+- testing is not the best techniche to ensure code quality
+- testing 
+- links to frelance testers
+- disclaimer (selenium/application automation tests)
 
 Prior discussions
 -----------------
 - Flask testing: <https://github.com/mini-kep/frontend-app/issues/7>
 - parsers testing: <https://github.com/mini-kep/parsers/issues/15>
 - earlier on parsers testing: <https://github.com/mini-kep/parser-rosstat-kep/issues/24>
-
