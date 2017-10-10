@@ -49,3 +49,9 @@ Prior discussions
 - Flask testing: <https://github.com/mini-kep/frontend-app/issues/7>
 - parsers testing: <https://github.com/mini-kep/parsers/issues/15>
 - earlier on parsers testing: <https://github.com/mini-kep/parser-rosstat-kep/issues/24>
+
+
+Contributors
+------------
+- ...
+- [Sergey Alexeev](https://www.upwork.com/freelancers/~013cff3deed9987cf5)
