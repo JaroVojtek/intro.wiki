@@ -46,11 +46,15 @@ Takeaways from <https://pylonsproject.org/community-unit-testing-guidelines.html
 - tests should be isolated
 - each test method should test Just One Thing
 
-TODO: 
-- testing is not the best techniche to ensure code quality
-- testing 
-- links to frelance testers
-- disclaimer (selenium/application automation tests)
+References about:
+- testing is not the best technique to ensure code quality
+
+
+To cover 
+--------
+- sample tests in project
+- testing in flask with db
+- test naming (good/bad)
 
 Prior discussions
 -----------------
@@ -68,5 +72,3 @@ Contributors
 Lots of good professional advice specifically in testing comes from:
 - [Alexey Kryukov](https://www.upwork.com/fl/alexey) 
 - [Eduard Bagrov - SYP Agency](https://www.upwork.com/freelancers/~01ce161462df65feaa) 
-
-These people really know what they are doing and can help solving your testing problems too. 
