@@ -24,16 +24,16 @@ Checklist
 
 Best tests:
 1. run quick and often
-2. use a continious integration system like Travis CI and coveraqge metrics like codecov 
+2. use a continious integration like Travis CI and use coverage metrics like codecov 
 3. cover at least all public methods/functions
-4. have long names that expose test meaning (unless for very simple tests)
+4. have long names with context and expected result (except very short tests)
 5. are as simple and readable as they can get 
-6. each test tests one thing and has one assert per test
+6. one test tests one thing and has one assert per test
 7. have clear separation of setup, call of code under test and check 
 8. make good use of parametrisation, fixtures, dependency injection, mocks and monkey-patching
 9. concentrate around practical, not fantasy situations  
 10. include just a few integration, end-to-end tests
-11. first aimed to control program structure before attempting to prove code is correct in many other aspects
+11. fail early and close to where problem is
 12. *something else?*
 
 Learning
