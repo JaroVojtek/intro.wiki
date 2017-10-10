@@ -1,11 +1,9 @@
 Suggested checklist for new users/project contributors:
 
-1. read [intro](https://github.com/mini-kep/intro) 
-3. visit [St Louis FRED](https://fred.stlouisfed.org/) - an indicator landing page and API 
-2. read specifically about: [project workflow](https://github.com/mini-kep/intro/blob/master/README.md#dataflow) 
-   and [pipeline demo](https://github.com/mini-kep/intro/blob/master/pipeline/pipeline.py)
-4. download three pandas dataframes from app <http://mini-kep.herokuapp.com/>
-5. read [database layer specification](https://github.com/mini-kep/db/blob/master/SPEC.md) - it is work in progress
+1. read [intro](https://github.com/mini-kep/intro) and [specification](https://github.com/mini-kep/intro/blob/master/specification/README.md)
+2. visit [St Louis FRED](https://fred.stlouisfed.org/)
+3. try download three pandas dataframes from <http://mini-kep.herokuapp.com/>
+5. read [testing guidelines](https://github.com/mini-kep/intro/wiki/Testing-guidelines)
 
 Explore which area interests you most:
 - data parsing (read source and provide clean output) 
@@ -16,4 +14,4 @@ Explore which area interests you most:
 
 Consider if you see yourself in:
 - doing some isolated specific tasks in project (easier)
-- project maintenance/overall architectire (harder, but more fun)
+- maintening some part of project (harder)
