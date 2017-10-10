@@ -1,6 +1,14 @@
 Testing guidelines
 ==================
 
+These guidelines cover unit tests (being) developped at various parts of ```mini-kep``` project.
+
+We do not have functional (eg selenium) or load tests, which may have slightly different logic 
+or requirements in some aspects. 
+
+Introduction
+------------
+
 Testing is known to be even harder than writing original code. 
 
 When testing one must think of: 
@@ -55,3 +63,7 @@ Contributors
 ------------
 - ...
 - [Sergey Alexeev](https://www.upwork.com/freelancers/~013cff3deed9987cf5)
+
+Lots of good professional testing advice comes from:
+- [Alexey Kryukov](https://www.upwork.com/fl/alexey) 
+- [Eduard Bagrov - SYP Agency](https://www.upwork.com/freelancers/~01ce161462df65feaa) 
