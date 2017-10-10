@@ -28,8 +28,8 @@ Best tests:
 11. first aimed to control program structure before attempting to validate program results  
 12. *something else?*
 
-General  
--------
+Learning
+--------
 
 Takeaways from <https://pylonsproject.org/community-unit-testing-guidelines.html>:
 - tests should be as simple as possible
