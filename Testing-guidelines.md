@@ -59,11 +59,14 @@ Prior discussions
 - earlier on parsers testing: <https://github.com/mini-kep/parser-rosstat-kep/issues/24>
 
 
-Contributors
+Contributors 
 ------------
 - ...
 - [Sergey Alexeev](https://www.upwork.com/freelancers/~013cff3deed9987cf5)
 
-Lots of good professional testing advice comes from:
+
+Lots of good professional advice specifically in testing comes from:
 - [Alexey Kryukov](https://www.upwork.com/fl/alexey) 
 - [Eduard Bagrov - SYP Agency](https://www.upwork.com/freelancers/~01ce161462df65feaa) 
+
+These people really know what they are doing and can help solving your testing problems too. 
