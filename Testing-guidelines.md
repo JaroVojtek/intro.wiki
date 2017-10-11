@@ -16,6 +16,7 @@ When testing one must think of:
 - how the code under test may run with error
 - how to expose behaviours above in test setup and checks?
 - how to write test in a clean and understandable fashion? how to name tests?
+- how to effectively mock functions to avoid third-party access and simulate real-time inputs 
 - what conditions / arguments are most probable for the code under test?
 - what happens in program outside code under test?
 
@@ -34,7 +35,9 @@ Best tests:
 9. concentrate around practical, not fantasy situations  
 10. include just a few integration, end-to-end tests
 11. fail early and close to where problem is
-12. *something else?*
+12. show where are bugs in the code
+13. show where original code needs enhancements to cover possible edge situations
+14. are well organized - tests for common function are grouped in one class, etc.
 
 Learning
 --------
@@ -49,12 +52,95 @@ Takeaways from <https://pylonsproject.org/community-unit-testing-guidelines.html
 References about:
 - testing is not the best technique to ensure code quality
 
+Sample Tests
+------------
+Original function:
+```
+def fetch(url):
+    """Fetch content from *url* from internet."""
+    content = requests.get(url).text
+    if "Error" in content:
+        raise ValueError(f"Cannot read from URL <{url}>")
+    if 'Error in parameters' in content:
+        raise Exception(f'Error in parameters: {url}')
+    return content
+```
+Tests for function fetch():
+```
+import pytest
+import requests_mock
+from parsers.getter.util import fetch
+
+#fixtures
+@pytest.fixture(scope='module')
+def mocked_content():
+    with requests_mock.mock() as mocked_content:
+        yield mocked_content
+
+@pytest.fixture
+def setup_url():
+    url = "http://www.testpage.com"
+    yield url
+
+class Test_fetch:
+
+    def test_fetch_good_response(self, mocked_content, setup_url):
+        mocked_content.get(setup_url, text="good response from url")
+        assert fetch(setup_url) == 'good response from url'
+
+    def test_fetch_with_non_readable_URL_raises_ValueError(self, mocked_content, setup_url):
+        with pytest.raises(ValueError):
+            mocked_content.get(setup_url, text="Error reponse")
+            fetch(setup_url)
+
+    def test_fetch_returns_Error_in_parameters_raises_Exception(self, mocked_content, setup_url):
+        with pytest.raises(Exception):
+            mocked_content.get(setup_url, text="Error in parameters")
+            fetch(setup_url)
+```
+Tests naming convention
+-----------------------
+Tests have to be named properly to clearly tell
+- which function is tested.
+- what input is given
+- what is the expected result or behaviour
+
+Test naming convention for test with valid parameters:
+```test_FUNCTION_NAME_with_valid_INPUT_ARGUMENTS()```
+
+Test namin convention for tests with invalid parameters:
+```test_FUNCTION_NAME_with_invalid_INPUT_ARGUMENTS_DOES_WHAT()```
+
+Practical example:
+Function to test:
+```
+def format_date(date_string: str, fmt):
+    return datetime.strptime(date_string, fmt).strftime("%Y-%m-%d")
+```
+Tests for above function:
+```
+class Test_format_date:
+    def test_format_date_with_valid_date_string(self):
+        assert format_date('2017-01-04T00:00:00', fmt='%Y-%m-%dT%H:%M:%S') == '2017-01-04'
+        assert format_date('20170104', fmt="%Y%m%d") == '2017-01-04'
+
+    def test_format_date_with_invalid_date_string_raises_ValueError(self):
+        with pytest.raises(ValueError):
+            format_date('bad_date_format', fmt='%Y-%m-%dT%H:%M:%S')
+        with pytest.raises(ValueError):
+            format_date('bad_date_format', fmt="%Y%m%d")
+
+    def test_format_date_with_None_raises_TypeError(self):
+        with pytest.raises(TypeError):
+            format_date(None, fmt='%Y-%m-%dT%H:%M:%S')
+        with pytest.raises(TypeError):
+            format_date(None, fmt="%Y%m%d")
+```
+
 
 To cover 
 --------
-- sample tests in project
 - testing in flask with db
-- test naming (good/bad)
 
 Prior discussions
 -----------------
