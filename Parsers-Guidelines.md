@@ -6,8 +6,16 @@ Introduction
 ------------
 Parsers gudelines provide detailed information and guide how parsers are constructed. This Guidelines should provide manual to speed up new parses development
 
-Construct Source Link
----------------------
+Checklist
+---------
+1. Define Source
+2. Fetch RAW content from source
+3. Parse content
+4. Yield content in desired format
+
+Define Source
+-------------
+
 
 
 
