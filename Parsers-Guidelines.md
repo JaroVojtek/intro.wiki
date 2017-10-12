@@ -45,4 +45,6 @@ yield {'date': date,
           'name': name,
           'value': price}
 ```
-
+Contributors
+------------
+[Jaroslav Vojtek](https://www.upwork.com/freelancers/~01eeba06021f7e72ef?viewMode=1)
