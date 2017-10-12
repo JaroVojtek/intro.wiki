@@ -39,8 +39,10 @@ utilities to format dates and prices are available in ```parsers/getter/util.py`
 Yield content in desired format
 -------------------------------
 Parsed values need to be yielded from particular parses in format below:
-```yield {'date': date,
+```
+yield {'date': date,
           'freq': freq,
           'name': name,
-          'value': price} ```
+          'value': price}
+```
 
